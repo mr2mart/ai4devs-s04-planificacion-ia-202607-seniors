@@ -1,8 +1,8 @@
-# Poke holes — Historia 10: Cambiar estado de tarea
+# Poke holes — Historia 9: Cambiar estado de tarea
 
 > Historia bajo análisis (referencia: `entregables/sesion-04/output.md`, sección "Gestión de tareas / CRUD")
 
-### Historia 10: Cambiar estado de tarea
+## Historia 9: Cambiar estado de tarea
 **Como** usuario autenticado, **quiero** cambiar el estado de una tarea, **para** reflejar su progreso (por ejemplo, marcarla como completada).
 
 **Criterios de aceptación:**

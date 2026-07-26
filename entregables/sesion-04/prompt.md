@@ -71,7 +71,11 @@ Requisitos de calidad de los AC:
   sincronización con Google, cuenta sin tareas).
 
 # Agrupación de salida
-Agrupa las historias bajo un encabezado por módulo, usando esta estructura:
+Agrupa las historias bajo un encabezado por:
+- Módulo
+- Caso de uso
+- Épica
+Segun tenga mas sentido para FlowSync
 
 # Restricciones
 - No inventar features

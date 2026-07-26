@@ -41,19 +41,11 @@
 2. Given cerré sesión, When intento acceder a una pantalla que requiere autenticación, Then soy redirigido a la pantalla de inicio de sesión.
 3. Given cerré sesión, When vuelvo a abrir la aplicación, Then no veo mis tareas hasta iniciar sesión de nuevo.
 
-### Historia 5: Onboarding tras registro
-**Como** usuario recién registrado, **quiero** ver una pantalla de bienvenida que explique qué hace FlowSync, **para** entender rápidamente el valor de la aplicación y saber cómo empezar.
-
-**Criterios de aceptación:**
-1. Given completo el registro exitosamente, When llego a la aplicación por primera vez, Then veo una pantalla de bienvenida con una frase que explica qué hace FlowSync.
-2. Given estoy en la pantalla de bienvenida, When la reviso, Then veo una invitación explícita a crear mi primera tarea.
-3. Given selecciono la invitación a crear tarea *(asumido: existe un elemento de UI para ello; el PRD no detalla cuál)*, When la selecciono, Then soy dirigido al flujo de creación de tarea.
-
 ---
 
 ## Gestión de tareas / CRUD (referencia: sección 3.2 del PRD)
 
-### Historia 6: Crear tarea
+### Historia 5: Crear tarea
 **Como** usuario autenticado, **quiero** crear una tarea indicando al menos un título, **para** registrar un nuevo pendiente en FlowSync.
 
 **Criterios de aceptación:**
@@ -62,7 +54,7 @@
 3. Given estoy creando una tarea, When dejo la descripción y la fecha límite vacías, Then la tarea se crea correctamente sin esos campos.
 4. Given creo una tarea con fecha límite, When confirmo, Then la fecha límite queda asociada a la tarea.
 
-### Historia 7: Ver listado de tareas
+### Historia 6: Ver listado de tareas
 **Como** usuario autenticado, **quiero** ver el listado de mis tareas, **para** saber qué pendientes tengo.
 
 **Criterios de aceptación:**
@@ -71,7 +63,7 @@
 3. Given otro usuario tiene sus propias tareas, When accedo a mi listado, Then no veo tareas de otros usuarios.
 4. Given accedo al listado desde un dispositivo móvil, When se carga la pantalla, Then el listado se muestra de forma usable (responsive).
 
-### Historia 8: Editar tarea
+### Historia 7: Editar tarea
 **Como** usuario autenticado, **quiero** editar cualquier campo de una tarea existente, **para** mantener actualizada la información de mis pendientes.
 
 **Criterios de aceptación:**
@@ -79,7 +71,7 @@
 2. Given edito una tarea y dejo el título vacío, When intento guardar, Then el sistema muestra un error de validación y no guarda el cambio.
 3. Given edito la fecha límite de una tarea, When guardo el cambio, Then la nueva fecha queda registrada en la tarea.
 
-### Historia 9: Borrar tarea
+### Historia 8: Borrar tarea
 **Como** usuario autenticado, **quiero** borrar una tarea, **para** eliminar pendientes que ya no necesito.
 
 **Criterios de aceptación:**
@@ -87,7 +79,7 @@
 2. Given confirmo la eliminación *(asumido: existe un paso de confirmación; el PRD no lo detalla)*, When confirmo, Then la tarea se elimina de forma permanente.
 3. Given borro una tarea, When la elimino, Then ya no puedo acceder a ella desde ninguna vista de FlowSync.
 
-### Historia 10: Cambiar estado de tarea
+### Historia 9: Cambiar estado de tarea
 **Como** usuario autenticado, **quiero** cambiar el estado de una tarea, **para** reflejar su progreso (por ejemplo, marcarla como completada).
 
 **Criterios de aceptación:**
@@ -100,7 +92,7 @@
 
 ## Organización y filtrado (referencia: sección 3.3 del PRD)
 
-### Historia 11: Filtrar tareas por estado
+### Historia 10: Filtrar tareas por estado
 **Como** usuario autenticado, **quiero** filtrar mis tareas por estado, **para** encontrar rápidamente las que me interesan.
 
 **Criterios de aceptación:**
@@ -108,14 +100,16 @@
 2. Given aplico un filtro, When selecciono `completed`, Then solo veo las tareas completadas.
 3. Given tengo un filtro activo, When lo quito o selecciono ver todas *(asumido: existe una opción para ver todas las tareas sin filtrar)*, Then veo nuevamente todas mis tareas.
 
-### Historia 12: Orden por defecto del listado
+### Historia 11: Orden por defecto del listado
 **Como** usuario autenticado, **quiero** ver mi listado de tareas ordenado con las más relevantes para hoy primero, **para** priorizar rápidamente qué hacer.
 
 **Criterios de aceptación:**
-1. Given tengo tareas con distintas fechas límite, When accedo al listado sin filtros, Then las tareas se muestran priorizando las relevantes para hoy *(el criterio exacto de ordenación no está definido en el PRD — ver ambigüedades)*.
+1. Given tengo tareas con distintas fechas límite, When accedo al listado sin filtros, Then las tareas se muestran priorizando las relevantes para hoy.
 2. Given no he aplicado ningún orden manual, When accedo al listado, Then el orden por defecto se aplica automáticamente sin acción del usuario.
+3. Given accedo al listado When la tarea tiene fecha limite, Then el orden es por fecha limite descendente.
+4. Given accedo al listado When la tarea no tiene fecha limite, Then el orden es por fecha de creacion descendente.
 
-### Historia 13: Estado vacío
+### Historia 12: Estado vacío
 **Como** usuario autenticado, **quiero** ver un estado vacío con invitación a crear mi primera tarea cuando no tengo ninguna, **para** saber cómo empezar a usar FlowSync.
 
 **Criterios de aceptación:**
@@ -127,7 +121,7 @@
 
 ## Exportación (referencia: sección 3.4 del PRD)
 
-### Historia 14: Exportar tareas a CSV
+### Historia 13: Exportar tareas a CSV
 **Como** usuario autenticado, **quiero** exportar mis tareas a un archivo CSV, **para** conservar o llevarme mis datos fuera de FlowSync.
 
 **Criterios de aceptación:**
@@ -140,7 +134,7 @@
 
 ## Sincronización con Google Calendar (referencia: sección 3.5 del PRD)
 
-### Historia 15: Conectar cuenta de Google
+### Historia 14: Conectar cuenta de Google
 **Como** usuario autenticado, **quiero** conectar mi cuenta de Google a FlowSync, **para** que mis tareas con fecha se sincronicen con mi Google Calendar.
 
 **Criterios de aceptación:**
@@ -149,7 +143,7 @@
 3. Given cancelo o rechazo la autorización en Google, When vuelvo a FlowSync, Then mi cuenta de Google no queda conectada y no se produce ningún error no controlado.
 4. Given mi cuenta de Google está conectada, When se almacenan mis tokens de acceso, Then se guardan de forma segura y no accesible por otros usuarios.
 
-### Historia 16: Creación automática de evento
+### Historia 15: Creación automática de evento
 **Como** usuario con Google Calendar conectado, **quiero** que mis tareas con fecha límite aparezcan como eventos en mi calendario, **para** ver mis pendientes junto con el resto de mi agenda.
 
 **Criterios de aceptación:**
@@ -157,22 +151,22 @@
 2. Given creo una tarea sin fecha límite, When la guardo, Then no se crea ningún evento en Google Calendar.
 3. Given asigno una fecha límite a una tarea que antes no la tenía, When guardo el cambio, Then se crea el evento correspondiente.
 
-### Historia 17: Actualización de evento al cambiar fecha
+### Historia 16: Actualización de evento al cambiar fecha
 **Como** usuario con Google Calendar conectado, **quiero** que el evento en mi calendario se actualice al cambiar la fecha de una tarea, **para** que mi calendario refleje siempre mis fechas límite reales.
 
 **Criterios de aceptación:**
 1. Given una tarea tiene un evento asociado, When cambio su fecha límite en FlowSync, Then el evento en Google Calendar se actualiza a la nueva fecha.
 2. Given cambio la fecha de una tarea, When la sincronización se completa, Then el evento conserva el resto de su información *(asumido: título/descripción del evento; el PRD no detalla qué otros campos se sincronizan)*.
 
-### Historia 18: Eliminación o marcado de evento al completar/borrar tarea
+### Historia 17: Eliminación o marcado de evento al completar/borrar tarea
 **Como** usuario con Google Calendar conectado, **quiero** que el evento se elimine o marque al completar o borrar una tarea, **para** que mi calendario no muestre pendientes que ya no aplican.
 
 **Criterios de aceptación:**
 1. Given una tarea tiene un evento asociado, When borro la tarea en FlowSync, Then el evento correspondiente se elimina de Google Calendar.
-2. Given una tarea tiene un evento asociado, When marco la tarea como `completed`, Then el evento se elimina o se marca según corresponda *(el PRD no especifica cuál de las dos opciones — ver ambigüedades)*.
+2. Given una tarea tiene un evento asociado, When marco la tarea como `completed`, Then el evento se marca como completado.
 3. Given archivo una tarea con evento asociado *(asumido: `archived` se trata igual que completar/borrar a efectos de sincronización; el PRD no lo distingue)*, When la archivo, Then el evento se actualiza de forma consistente con ese comportamiento.
 
-### Historia 19: Desconexión de cuenta de Google
+### Historia 18: Desconexión de cuenta de Google
 **Como** usuario con Google Calendar conectado, **quiero** poder desconectar mi cuenta de Google en cualquier momento, **para** dejar de compartir mi calendario con FlowSync cuando lo desee.
 
 **Criterios de aceptación:**
@@ -180,7 +174,7 @@
 2. Given desconecto mi cuenta de Google, When reviso mis tareas en FlowSync, Then todas mis tareas ya creadas permanecen intactas.
 3. Given desconecté mi cuenta, When quiero volver a sincronizar, Then puedo reconectar siguiendo el flujo de conexión OAuth nuevamente *(asumido: reutiliza el mismo flujo inicial)*.
 
-### Historia 20: Manejo de errores de sincronización
+### Historia 19: Manejo de errores de sincronización
 **Como** usuario con Google Calendar conectado, **quiero** que mis tareas se guarden en FlowSync aunque la sincronización con Google falle, **para** no perder información cuando Google Calendar no está disponible.
 
 **Criterios de aceptación:**
@@ -198,4 +192,4 @@
 - **Tratamiento de tareas archivadas frente a sincronización (3.5):** no distinguido explícitamente de completar/borrar — Historia 18, AC 3.
 - Varios elementos de UI (confirmación antes de borrar, opción "ver todas" en filtros, botón de invitación en onboarding) se marcaron como `(asumido)` por no estar detallados en el PRD a nivel de interfaz.
 
-**Total: 20 historias en 5 módulos**, todas trazables a la sección 3 del PRD.
+**Total: 19 historias en 5 módulos**, todas trazables a la sección 3 del PRD.
